@@ -13,7 +13,7 @@ mvn test -Dtest=SomeTest#someMethod   # single test class or method
 ```
 
 Java 17 (`<release>17</release>`); `cimt-talendcomp-maven-plugin` 5.2.1: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
-These tests reference local paths, servers or credentials on the author's machine and will likely fail elsewhere: `TestOracleMerge`. Use `-DskipTests` when they are unavailable.
+`TestOracleMerge` needs an Oracle test database: the connection is read from `/Users/jlolling/development/testdata/oracle_test_db.properties` (`DRIVER_CLASS`, `URL`, `USER`, `PW`), the tables are created with `src/test/resources/oracle_test_tables.sql` (rerunnable; `JOB_INSTANCE_STATUS` is the DDL of talendcomp_tJobInstance, the other tables are derived from the expected MERGE statements). Locally a Docker container `oracle-free` provides it. Use `-DskipTests` when it is unavailable.
 
 ## Structure
 
