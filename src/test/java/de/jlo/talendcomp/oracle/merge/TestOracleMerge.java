@@ -19,7 +19,7 @@ import de.jlo.datamodel.SQLTable;
 public class TestOracleMerge {
 	
 	private Connection connection = null;
-	private static final String configFile = "/Data/Talend/testdata/oracle_test_db.properties";
+	private static final String configFile = "/Users/jlolling/development/testdata/oracle_test_db.properties";
 	
 	@Before
 	public void connect() throws Exception {
